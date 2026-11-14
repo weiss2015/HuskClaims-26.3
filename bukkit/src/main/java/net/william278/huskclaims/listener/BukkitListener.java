@@ -36,6 +36,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.inventory.ItemStack;
@@ -119,6 +120,22 @@ public class BukkitListener extends BukkitOperationListener implements BukkitPet
         ));
     }
         
+    // Stop players from splashing potions into claims they are not trusted in. The splash location is checked, so
+    // potions thrown from outside a claim that land inside one are also blocked
+    @EventHandler(ignoreCancelled = true)
+    public void onPotionSplash(@NotNull PotionSplashEvent e) {
+        if (!(e.getEntity().getShooter() instanceof Player thrower)) {
+            return;
+        }
+        if (plugin.cancelOperation(net.william278.cloplib.operation.Operation.of(
+                plugin.getOnlineUser(thrower),
+                net.william278.cloplib.operation.OperationType.PLAYER_DAMAGE_ENTITY,
+                getPosition(e.getEntity().getLocation())
+        ))) {
+            e.setCancelled(true);
+        }
+    }
+
     @EventHandler(ignoreCancelled = true)
     public void onWorldLoad(@NotNull WorldLoadEvent e) {
         plugin.runAsync(() -> {

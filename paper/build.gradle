@@ -2,11 +2,21 @@ plugins {
     id 'xyz.jpenilla.run-paper' version '2.3.1'
 }
 
+// Minecraft 26.x's Paper API is compiled for Java 25, so the Paper module targets Java 25
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release.set(25)
+}
+
 dependencies {
     implementation project(':bukkit')
     compileOnly project(':common')
 
-    compileOnly 'io.papermc.paper:paper-api:1.19.4-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.249-stable'
 
     compileOnly 'org.jetbrains:annotations:26.0.2'
     compileOnly 'org.projectlombok:lombok:1.18.38'
@@ -48,7 +58,7 @@ shadowJar {
 
 tasks {
     runServer {
-        minecraftVersion('1.21.5')
+        minecraftVersion('26.3')
         downloadPlugins {
             url("https://download.luckperms.net/1569/bukkit/loader/LuckPerms-Bukkit-5.4.152.jar")
 
