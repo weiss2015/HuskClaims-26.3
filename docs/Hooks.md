@@ -5,6 +5,7 @@ HuskClaims offers several built-in hooks providing support for other plugins. Th
 | [Vault](#vault)                    | Economy support for claim blocks              | https://www.spigotmc.org/resources/vault.34315/   |
 | [LuckPerms](#luckperms)            | Trust tags for LuckPerms groups               | https://luckperms.net/                            |
 | [HuskHomes](#huskhomes)            | Restricting home creation in claims           | https://william278.net/project/huskhomes/         |
+| [Essentials](#essentials)          | Restrict setting homes & warps in claims      | https://essentialsx.net/                          |
 | [HuskTowns](#husktowns)            | Prevent claiming over town claims             | https://william278.net/project/husktowns/         |
 | [Plan](#plan)                      | Display claim analytics in Plan               | https://www.playeranalytics.net/                  |
 | [PlaceholderAPI](#placeholderapi)  | Provides HuskClaims placeholders              | https://placeholderapi.com/                       |
@@ -49,6 +50,39 @@ allowed_owner_operations:
 #...
 ```
 </details>
+
+## Essentials
+If EssentialsX is installed, HuskClaims will restrict the commands that set a location at the player's position (by default `/sethome`, `/setwarp`, `/setspawn` and `/setjail`) within claims.
+
+Additionally, the Essentials hook will register the `essentials:set_location` operation type. Add this to [[trust]] levels in your `trust_levels.yml` file to allow users with that trust level to set locations within a claim. Claim owners are always allowed to set locations in their own claims. Don't forget to add it to `allowed_owner_operations` as well if you want to allow claim owners to set locations in their claims.
+
+<details>
+<summary>Essentials Hook &mdash; Adding to trust_levels.yml</summary>
+
+```yaml
+#...
+- id: build
+  display_name: Build
+  description: Allows users to build in the claim
+  color: '#fcd303'
+  command_aliases:
+  - trust
+  - buildtrust
+  flags:
+  - essentials:set_location
+  - block_interact
+  - entity_interact
+#...
+allowed_owner_operations:
+  - essentials:set_location
+  - fill_bucket
+  - farm_block_interact
+  - entity_interact
+#...
+```
+</details>
+
+The list of restricted commands can be changed in the `hooks.essentials.location_commands` setting of your `config.yml` file.
 
 ## HuskTowns
 If HuskTowns is installed, HuskClaims will prevent the creation of HuskClaims claims over existing Town claims.

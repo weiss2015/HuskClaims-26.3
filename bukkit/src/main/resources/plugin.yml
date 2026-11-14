@@ -15,6 +15,7 @@ softdepend:
   - 'LuckPerms'
   - 'HuskHomes'
   - 'HuskTowns'
+  - 'Essentials'
   - 'Vault'
   - 'Plan'
   - 'PlaceholderAPI'

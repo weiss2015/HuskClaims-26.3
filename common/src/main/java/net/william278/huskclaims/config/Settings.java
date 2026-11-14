@@ -592,6 +592,21 @@ public final class Settings {
         }
 
         @Getter(AccessLevel.NONE)
+        private EssentialsHookSettings essentials = new EssentialsHookSettings();
+
+        @Getter
+        @Configuration
+        @NoArgsConstructor(access = AccessLevel.PRIVATE)
+        public static class EssentialsHookSettings {
+            @Comment("Whether to hook into EssentialsX to restrict setting homes, warps, spawns & other locations in claims")
+            private boolean enabled = true;
+
+            @Comment("EssentialsX commands that set a location at the player's position. Players can only use these " +
+                     "within claims where they have the essentials:set_location operation type")
+            private List<String> locationCommands = List.of("sethome", "setwarp", "setspawn", "setjail");
+        }
+
+        @Getter(AccessLevel.NONE)
         private HuskTownsHookSettings husktowns = new HuskTownsHookSettings();
 
         @Getter
@@ -672,6 +687,11 @@ public final class Settings {
         @NotNull
         public HuskHomesHookSettings getHuskHomes() {
             return huskhomes;
+        }
+
+        @NotNull
+        public EssentialsHookSettings getEssentials() {
+            return essentials;
         }
 
         @NotNull
