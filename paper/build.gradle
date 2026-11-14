@@ -2,10 +2,11 @@ plugins {
     id 'xyz.jpenilla.run-paper' version '2.3.1'
 }
 
-// Minecraft 26.x's Paper API is compiled for Java 25, so the Paper module targets Java 25
+// Minecraft 26.x's Paper API is compiled for Java 25, so the Paper module must be compiled with a JDK 25 toolchain
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
