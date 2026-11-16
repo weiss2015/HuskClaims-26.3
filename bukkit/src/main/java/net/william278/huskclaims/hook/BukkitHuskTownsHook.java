@@ -65,7 +65,7 @@ public class BukkitHuskTownsHook extends Hook {
             final OnlineUser user = e.getUser();
             if (claimOverlaps(e.getTownClaim().claim().getChunk(), user.getWorld())) {
                 hook.getPlugin().getLocales().getLocale("husktowns_claim_overlaps")
-                        .ifPresent(m -> user.sendMessage(m.toComponent()));
+                        .ifPresent(user::sendMessage);
                 e.setCancelled(true);
             }
         }

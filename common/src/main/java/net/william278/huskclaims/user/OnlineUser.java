@@ -19,7 +19,6 @@
 
 package net.william278.huskclaims.user;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.william278.cloplib.listener.InspectorCallbackProvider;
@@ -69,10 +68,6 @@ public abstract class OnlineUser extends User implements OperationUser, CommandU
 
     public void sendMessage(@NotNull Component message) {
         getAudience().sendMessage(message);
-    }
-
-    public void sendMessage(@NotNull MineDown mineDown) {
-        sendMessage(mineDown.toComponent());
     }
 
     public abstract void sendPluginMessage(@NotNull String channel, byte[] message);

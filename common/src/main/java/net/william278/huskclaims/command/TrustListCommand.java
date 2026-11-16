@@ -19,7 +19,6 @@
 
 package net.william278.huskclaims.command;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.william278.huskclaims.HuskClaims;
 import net.william278.huskclaims.claim.Claim;
 import net.william278.huskclaims.claim.ClaimWorld;
@@ -30,6 +29,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.format.DateTimeFormatter;
+import net.kyori.adventure.text.Component;
 import java.util.List;
 import java.util.Optional;
 import java.util.StringJoiner;
@@ -123,7 +123,7 @@ public class TrustListCommand extends InClaimCommand {
     }
 
     @NotNull
-    private Optional<MineDown> getFooter(@NotNull List<TrustLevel> levels) {
+    private Optional<Component> getFooter(@NotNull List<TrustLevel> levels) {
         return plugin.getLocales().getRawLocale(
                 "trust_list_key",
                 levels.stream()

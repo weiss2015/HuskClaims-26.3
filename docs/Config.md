@@ -5,7 +5,7 @@ This page contains the configuration structure for HuskClaims.
 - 📄 `config.yml`: General plugin configuration
 - 📄 `server.yml`: Server ID configuration
 - 📄 `trust_levels.yml`: Trust levels configuration (see [Trust levels](trust#trust-levels))
-- 📄 `messages-xx-xx.yml`: Plugin locales, formatted in MineDown (see [[Translations]])
+- 📄 `messages-xx-xx.yml`: Plugin locales, formatted in MiniMessage (see [[Translations]])
 
 ## Example files
 <details>

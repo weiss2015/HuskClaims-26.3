@@ -20,6 +20,7 @@
 package net.william278.huskclaims.config;
 
 import de.exlll.configlib.YamlConfigurations;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -41,6 +42,26 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LocalesTests {
 
     private Locales englishLocales;
+
+    @ParameterizedTest(name = "{1} MiniMessage Syntax")
+    @DisplayName("Test All Locale Values Are Valid MiniMessage")
+    @MethodSource("provideAllLocaleFiles")
+    public void testAllLocaleValuesParse(@NotNull File file, @SuppressWarnings("unused") @NotNull String keyName) {
+        YamlConfigurations.load(file.toPath(), Locales.class).locales.forEach((key, value) -> assertDoesNotThrow(
+                () -> MiniMessage.miniMessage().deserialize(value),
+                "Locale key " + key + " in " + file.getName() + " is not valid MiniMessage"
+        ));
+    }
+
+    @NotNull
+    private static Stream<Arguments> provideAllLocaleFiles() {
+        final URL url = LocalesTests.class.getClassLoader().getResource("locales");
+        assertNotNull(url, "locales folder is missing");
+
+        return Stream.of(Objects.requireNonNull(new File(url.getPath()).listFiles(
+                file -> file.getName().endsWith("yml")
+        ))).map(file -> Arguments.of(file, file.getName().replace(".yml", "")));
+    }
 
     @BeforeEach
     @DisplayName("Test Loading English Locales")

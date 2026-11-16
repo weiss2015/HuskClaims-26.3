@@ -20,7 +20,6 @@
 package net.william278.huskclaims.command;
 
 import com.google.common.collect.Lists;
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.william278.huskclaims.HuskClaims;
@@ -98,7 +97,7 @@ public class ClaimBlocksCommand extends Command implements UserListTabCompletabl
         // Prepare from locales
         final String name = user.getName();
         final String count = Integer.toString(claims.size());
-        final List<MineDown> lines = Lists.newArrayList();
+        final List<Component> lines = Lists.newArrayList();
         locales.getLocale("claim_block_balance_header", name).ifPresent(lines::add);
         locales.getLocale("claim_block_balance_started", Long.toString(started)).ifPresent(lines::add);
         if (earned >= 0) {
@@ -115,7 +114,7 @@ public class ClaimBlocksCommand extends Command implements UserListTabCompletabl
 
         // Build component & dispatch
         final TextComponent.Builder builder = Component.text();
-        lines.stream().map(MineDown::toComponent).forEach(c -> builder.append(c).append(Component.newline()));
+        lines.forEach(c -> builder.append(c).append(Component.newline()));
         executor.sendMessage(builder.build());
     }
 

@@ -26,6 +26,7 @@ import net.william278.cloplib.operation.OperationUser;
 import net.william278.huskclaims.BukkitHuskClaims;
 import net.william278.huskclaims.moderation.SignListener;
 import net.william278.huskclaims.position.World;
+import net.william278.huskclaims.user.OnlineUser;
 import net.william278.huskclaims.user.User;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -36,6 +37,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.entity.LingeringPotionSplashEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.event.world.WorldLoadEvent;
@@ -120,20 +122,37 @@ public class BukkitListener extends BukkitOperationListener implements BukkitPet
         ));
     }
         
-    // Stop players from splashing potions into claims they are not trusted in. The splash location is checked, so
-    // potions thrown from outside a claim that land inside one are also blocked
+    // Stop players from splashing potions into claims they are not trusted in. Both the splash location and the
+    // location of every affected entity are checked, so a potion landing just outside a claim can't still affect
+    // players inside it
     @EventHandler(ignoreCancelled = true)
     public void onPotionSplash(@NotNull PotionSplashEvent e) {
         if (!(e.getEntity().getShooter() instanceof Player thrower)) {
             return;
         }
-        if (plugin.cancelOperation(net.william278.cloplib.operation.Operation.of(
-                plugin.getOnlineUser(thrower),
-                net.william278.cloplib.operation.OperationType.PLAYER_DAMAGE_ENTITY,
-                getPosition(e.getEntity().getLocation())
-        ))) {
+        final OnlineUser user = plugin.getOnlineUser(thrower);
+        if (isPotionDenied(user, e.getEntity().getLocation())
+                || e.getAffectedEntities().stream().anyMatch(entity -> isPotionDenied(user, entity.getLocation()))) {
             e.setCancelled(true);
         }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onLingeringPotionSplash(@NotNull LingeringPotionSplashEvent e) {
+        if (!(e.getEntity().getShooter() instanceof Player thrower)) {
+            return;
+        }
+        if (isPotionDenied(plugin.getOnlineUser(thrower), e.getEntity().getLocation())) {
+            e.setCancelled(true);
+        }
+    }
+
+    private boolean isPotionDenied(@NotNull OnlineUser user, @NotNull Location location) {
+        return plugin.cancelOperation(net.william278.cloplib.operation.Operation.of(
+                user,
+                net.william278.cloplib.operation.OperationType.PLAYER_DAMAGE_ENTITY,
+                getPosition(location)
+        ));
     }
 
     @EventHandler(ignoreCancelled = true)

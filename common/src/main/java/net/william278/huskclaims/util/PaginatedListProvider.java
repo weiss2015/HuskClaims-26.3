@@ -19,7 +19,6 @@
 
 package net.william278.huskclaims.util;
 
-import net.william278.paginedown.ListOptions;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -46,7 +45,6 @@ public interface PaginatedListProvider {
                 .setPageJumperGroupSeparator(getRawLocale("list_page_jumper_group_separator").orElse(""))
                 .setItemSeparator(getRawLocale("list_item_divider").orElse(" "))
                 .setItemsPerPage(itemsPerPage)
-                .setEscapeItemsMineDown(false)
                 .setSpaceAfterHeader(false)
                 .setSpaceBeforeFooter(false);
     }

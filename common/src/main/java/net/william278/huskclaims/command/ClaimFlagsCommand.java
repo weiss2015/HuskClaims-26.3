@@ -27,7 +27,7 @@ import net.william278.huskclaims.claim.ClaimWorld;
 import net.william278.huskclaims.trust.TrustLevel;
 import net.william278.huskclaims.user.CommandUser;
 import net.william278.huskclaims.user.OnlineUser;
-import net.william278.paginedown.PaginatedList;
+import net.william278.huskclaims.util.PaginatedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

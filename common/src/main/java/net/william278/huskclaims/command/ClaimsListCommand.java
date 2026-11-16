@@ -27,8 +27,8 @@ import net.william278.huskclaims.claim.ServerWorldClaim;
 import net.william278.huskclaims.config.Locales;
 import net.william278.huskclaims.user.CommandUser;
 import net.william278.huskclaims.user.User;
-import net.william278.paginedown.ListOptions;
-import net.william278.paginedown.PaginatedList;
+import net.william278.huskclaims.util.ListOptions;
+import net.william278.huskclaims.util.PaginatedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

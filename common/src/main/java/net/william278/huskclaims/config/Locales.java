@@ -21,7 +21,6 @@ package net.william278.huskclaims.config;
 
 import com.google.common.collect.Maps;
 import de.exlll.configlib.Configuration;
-import de.themoep.minedown.adventure.MineDown;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.william278.huskclaims.HuskClaims;
@@ -32,7 +31,8 @@ import net.william278.huskclaims.position.ServerWorld;
 import net.william278.huskclaims.user.CommandUser;
 import net.william278.huskclaims.user.OnlineUser;
 import net.william278.huskclaims.util.PaginatedListProvider;
-import org.apache.commons.text.StringEscapeUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.apache.commons.text.WordUtils;
 import org.jetbrains.annotations.NotNull;
 
@@ -57,7 +57,7 @@ public class Locales implements PaginatedListProvider {
             ┃    Developed by William278   ┃
             ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
             ┣╸ See plugin about menu for international locale credits
-            ┣╸ Formatted in MineDown: https://github.com/Phoenix616/MineDown
+            ┣╸ Formatted in MiniMessage: https://docs.advntr.dev/minimessage/format.html
             ┗╸ Translate HuskClaims: https://william278.net/docs/huskclaims/translations""";
 
     protected static final String DEFAULT_LOCALE = "en-gb";
@@ -72,13 +72,13 @@ public class Locales implements PaginatedListProvider {
      * @return An {@link Optional} containing the locale corresponding to the id, if it exists
      */
     public Optional<String> getRawLocale(@NotNull String localeId) {
-        return Optional.ofNullable(locales.get(localeId)).map(StringEscapeUtils::unescapeJava);
+        return Optional.ofNullable(locales.get(localeId));
     }
 
     /**
      * Returns a raw, un-formatted locale loaded from the locales file, with replacements applied
      * <p>
-     * Note that replacements will not be MineDown-escaped; use {@link #escapeText(String)} to escape replacements
+     * Note that replacements will not be MiniMessage-escaped; use {@link #escapeText(String)} to escape replacements
      *
      * @param localeId     String identifier of the locale, corresponding to a key in the file
      * @param replacements Ordered array of replacement strings to fill in placeholders with
@@ -89,38 +89,38 @@ public class Locales implements PaginatedListProvider {
     }
 
     /**
-     * Returns a MineDown-formatted locale from the locales file
+     * Returns a MiniMessage-formatted locale from the locales file
      *
      * @param localeId String identifier of the locale, corresponding to a key in the file
      * @return An {@link Optional} containing the formatted locale corresponding to the id, if it exists
      */
-    public Optional<MineDown> getLocale(@NotNull String localeId) {
+    public Optional<Component> getLocale(@NotNull String localeId) {
         return getRawLocale(localeId).map(this::format);
     }
 
     /**
-     * Returns a MineDown-formatted locale from the locales file, with replacements applied
+     * Returns a MiniMessage-formatted locale from the locales file, with replacements applied
      * <p>
-     * Note that replacements will be MineDown-escaped before application
+     * Note that replacements will be MiniMessage-escaped before application
      *
      * @param localeId     String identifier of the locale, corresponding to a key in the file
      * @param replacements Ordered array of replacement strings to fill in placeholders with
      * @return An {@link Optional} containing the replacement-applied, formatted locale corresponding to the id, if it exists
      */
-    public Optional<MineDown> getLocale(@NotNull String localeId, @NotNull String... replacements) {
+    public Optional<Component> getLocale(@NotNull String localeId, @NotNull String... replacements) {
         return getRawLocale(localeId, Arrays.stream(replacements).map(Locales::escapeText)
                 .toArray(String[]::new)).map(this::format);
     }
 
     /**
-     * Returns a MineDown-formatted string
+     * Returns a MiniMessage-formatted string
      *
      * @param text The text to format
-     * @return A {@link MineDown} object containing the formatted text
+     * @return A {@link Component} containing the formatted text
      */
     @NotNull
-    public MineDown format(@NotNull String text) {
-        return new MineDown(text);
+    public Component format(@NotNull String text) {
+        return MiniMessage.miniMessage().deserialize(text);
     }
 
     /**
@@ -142,26 +142,14 @@ public class Locales implements PaginatedListProvider {
     }
 
     /**
-     * Escape a string from {@link MineDown} formatting for use in a MineDown-formatted locale
+     * Escape a string from MiniMessage formatting for use in a MiniMessage-formatted locale
      *
      * @param string The string to escape
      * @return The escaped string
      */
     @NotNull
     public static String escapeText(@NotNull String string) {
-        final StringBuilder value = new StringBuilder();
-        for (int i = 0; i < string.length(); ++i) {
-            char c = string.charAt(i);
-            boolean isEscape = c == '\\';
-            boolean isColorCode = i + 1 < string.length() && (c == 167 || c == '&');
-            boolean isEvent = c == '[' || c == ']' || c == '(' || c == ')';
-            if (isEscape || isColorCode || isEvent) {
-                value.append('\\');
-            }
-
-            value.append(c);
-        }
-        return value.toString().replace("__", "_\\_");
+        return MiniMessage.miniMessage().escapeTags(string);
     }
 
 
